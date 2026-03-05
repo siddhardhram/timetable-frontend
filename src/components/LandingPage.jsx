@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Brain, Shield, Book, MousePointer, Upload, Settings, Rocket, UserCheck, GraduationCap, Users, Menu, X, ArrowRight, ChevronRight, Code, Zap, Globe, Sun, Moon } from "lucide-react";
-import {Link} from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 const features = [
   {
@@ -94,7 +94,7 @@ const Typewriter = ({ texts, speed = 100, deleteSpeed = 50, delayBetween = 2000 
 
   useEffect(() => {
     const currentText = texts[textIndex];
-    
+
     const timeout = setTimeout(() => {
       if (!isDeleting) {
         if (charIndex < currentText.length) {
@@ -128,7 +128,7 @@ const Typewriter = ({ texts, speed = 100, deleteSpeed = 50, delayBetween = 2000 
 const AnimatedCounter = ({ end, duration = 2000, suffix = "" }) => {
   const [count, setCount] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
-  
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -138,32 +138,32 @@ const AnimatedCounter = ({ end, duration = 2000, suffix = "" }) => {
       },
       { threshold: 0.5 }
     );
-    
+
     const element = document.getElementById(`counter-${end}`);
     if (element) observer.observe(element);
-    
+
     return () => {
       if (element) observer.unobserve(element);
     };
   }, [end]);
-  
+
   useEffect(() => {
     if (!isVisible) return;
-    
+
     let startTime;
     const animate = (currentTime) => {
       if (!startTime) startTime = currentTime;
       const progress = Math.min((currentTime - startTime) / duration, 1);
       setCount(Math.floor(progress * end));
-      
+
       if (progress < 1) {
         requestAnimationFrame(animate);
       }
     };
-    
+
     requestAnimationFrame(animate);
   }, [isVisible, end, duration]);
-  
+
   return <span id={`counter-${end}`}>{count}{suffix}</span>;
 };
 
@@ -171,7 +171,7 @@ function LandingPage() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrollY, setScrollY] = useState(0);
   const [isDarkMode, setIsDarkMode] = useState(false);
-  
+
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
     window.addEventListener('scroll', handleScroll);
@@ -183,17 +183,15 @@ function LandingPage() {
   };
 
   return (
-    <div className={`min-h-screen font-sans overflow-x-hidden transition-colors duration-300 ${
-      isDarkMode 
-        ? 'bg-gray-900 text-white' 
+    <div className={`min-h-screen font-sans overflow-x-hidden transition-colors duration-300 ${isDarkMode
+        ? 'bg-gray-900 text-white'
         : 'bg-white text-gray-900'
-    }`}>
+      }`}>
       {/* Navbar */}
-      <header className={`fixed top-0 left-0 right-0 z-50 border-b transition-all duration-300 ${
-        isDarkMode 
+      <header className={`fixed top-0 left-0 right-0 z-50 border-b transition-all duration-300 ${isDarkMode
           ? `${scrollY > 50 ? 'bg-gray-900/95 shadow-lg border-gray-700' : 'bg-gray-900/90 border-gray-700'} backdrop-blur-md`
           : `${scrollY > 50 ? 'bg-white/95 shadow-lg border-gray-200' : 'bg-white/90 border-gray-200'} backdrop-blur-md`
-      }`}>
+        }`}>
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-12">
             <a href="#" className={`flex items-center text-2xl font-bold ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
@@ -210,18 +208,17 @@ function LandingPage() {
           <div className="flex items-center gap-4">
             <button
               onClick={toggleTheme}
-              className={`p-2 rounded-lg transition-colors ${
-                isDarkMode 
-                  ? 'text-gray-300 hover:text-white hover:bg-gray-800' 
+              className={`p-2 rounded-lg transition-colors ${isDarkMode
+                  ? 'text-gray-300 hover:text-white hover:bg-gray-800'
                   : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
-              }`}
+                }`}
             >
               {isDarkMode ? <Sun size={20} /> : <Moon size={20} />}
             </button>
-           
-<Link to="/auth" className={`font-medium px-4 py-2 transition-colors ${isDarkMode ? 'text-gray-300 hover:text-white' : 'text-gray-600 hover:text-gray-900'}`}>Login</Link>
-<Link to="/auth" className="bg-cyan-600 hover:bg-cyan-700 text-white px-6 py-2 rounded font-semibold transition-all transform hover:-translate-y-0.5 hover:shadow-lg hover:shadow-cyan-500/25 hover:glow">Sign Up</Link>
-<button className="lg:hidden p-2" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+
+            <Link to="/auth" className={`font-medium px-4 py-2 transition-colors ${isDarkMode ? 'text-gray-300 hover:text-white' : 'text-gray-600 hover:text-gray-900'}`}>Login</Link>
+            <Link to="/auth" className="bg-cyan-600 hover:bg-cyan-700 text-white px-6 py-2 rounded font-semibold transition-all transform hover:-translate-y-0.5 hover:shadow-lg hover:shadow-cyan-500/25 hover:glow">Sign Up</Link>
+            <button className="lg:hidden p-2" onClick={() => setIsMenuOpen(!isMenuOpen)}>
               {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
@@ -231,18 +228,16 @@ function LandingPage() {
       {/* Hero Section */}
       <section className="pt-32 pb-16">
         <div className="max-w-6xl mx-auto px-6 text-center">
-          <div className={`inline-flex items-center gap-2 px-4 py-2 rounded border text-sm font-semibold mb-8 ${
-            isDarkMode 
+          <div className={`inline-flex items-center gap-2 px-4 py-2 rounded border text-sm font-semibold mb-8 ${isDarkMode
               ? 'bg-cyan-900/20 text-cyan-400 border-cyan-800'
               : 'bg-cyan-50 text-cyan-600 border-cyan-200'
-          }`}>
+            }`}>
             <Zap size={16} />
-Effortless Scheduling. Powerful Results.
+            Effortless Scheduling. Powerful Results.
 
           </div>
-          <h1 className={`text-5xl lg:text-6xl font-bold mb-6 leading-tight ${
-            isDarkMode ? 'text-white' : 'text-gray-900'
-          }`}>
+          <h1 className={`text-5xl lg:text-6xl font-bold mb-6 leading-tight ${isDarkMode ? 'text-white' : 'text-gray-900'
+            }`}>
             Automate Your Academic <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 to-blue-600">
               Scheduling with AI
@@ -251,19 +246,17 @@ Effortless Scheduling. Powerful Results.
           <div className="text-2xl font-semibold text-cyan-600 mb-6 h-8 flex items-center justify-center">
             <Typewriter texts={["Save 95% of your time.", "Eliminate all conflicts.", "Optimize every resource.", "Achieve 100% NEP compliance."]} />
           </div>
-          <p className={`text-xl mb-12 max-w-3xl mx-auto leading-relaxed ${
-            isDarkMode ? 'text-gray-300' : 'text-gray-600'
-          }`}>
-           IntelliTime AI generates complex, multi-department timetables in minutes, not weeks. Eliminate all scheduling conflicts and effortlessly comply with the NEP 2020 framework.  </p>
+          <p className={`text-xl mb-12 max-w-3xl mx-auto leading-relaxed ${isDarkMode ? 'text-gray-300' : 'text-gray-600'
+            }`}>
+            IntelliTime AI generates complex, multi-department timetables in minutes, not weeks. Eliminate all scheduling conflicts and effortlessly comply with the NEP 2020 framework.  </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link to="/dashboard" className="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 text-white px-8 py-4 rounded-lg font-semibold text-lg flex items-center gap-2 transition-all transform hover:-translate-y-1 hover:shadow-2xl hover:shadow-cyan-500/30 glow-button intense">
               Generate Your Timetable <Rocket size={20} />
             </Link>
-            <a href="#features" className={`border-2 px-8 py-4 rounded-lg font-semibold text-lg flex items-center gap-2 transition-all transform hover:-translate-y-1 hover:shadow-xl ${
-              isDarkMode 
+            <a href="#features" className={`border-2 px-8 py-4 rounded-lg font-semibold text-lg flex items-center gap-2 transition-all transform hover:-translate-y-1 hover:shadow-xl ${isDarkMode
                 ? 'border-cyan-600 text-cyan-400 hover:bg-cyan-900/20 hover:shadow-cyan-500/20 hover:glow-border'
                 : 'border-cyan-600 text-cyan-600 hover:bg-cyan-50 hover:shadow-cyan-500/20 hover:glow-border'
-            }`}>
+              }`}>
               Explore Features <ArrowRight size={20} />
             </a>
           </div>
@@ -310,19 +303,17 @@ Effortless Scheduling. Powerful Results.
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {features.map((feature, index) => (
-              <div key={index} className={`p-8 rounded-xl border hover:shadow-xl hover:border-cyan-600 hover:shadow-cyan-500/20 transition-all transform hover:-translate-y-2 relative group glow-card ${
-                isDarkMode 
+              <div key={index} className={`p-8 rounded-xl border hover:shadow-xl hover:border-cyan-600 hover:shadow-cyan-500/20 transition-all transform hover:-translate-y-2 relative group glow-card ${isDarkMode
                   ? 'bg-gray-800 border-gray-700'
                   : 'bg-white border-gray-200'
-              }`}>
+                }`}>
                 <div className="absolute top-4 right-4 bg-gradient-to-r from-cyan-600 to-blue-600 text-white px-2 py-1 rounded text-xs font-semibold">
                   {feature.highlight}
                 </div>
-                <div className={`inline-block p-3 rounded-lg mb-6 group-hover:scale-110 transition-transform ${
-                  isDarkMode 
+                <div className={`inline-block p-3 rounded-lg mb-6 group-hover:scale-110 transition-transform ${isDarkMode
                     ? 'bg-cyan-900/30'
                     : 'bg-gradient-to-br from-cyan-50 to-blue-50'
-                }`}>
+                  }`}>
                   {feature.icon}
                 </div>
                 <h3 className={`text-xl font-semibold mb-3 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>{feature.title}</h3>
@@ -334,11 +325,10 @@ Effortless Scheduling. Powerful Results.
       </section>
 
       {/* How It Works Section */}
-      <section id="how-it-works" className={`py-20 border-t ${
-        isDarkMode 
+      <section id="how-it-works" className={`py-20 border-t ${isDarkMode
           ? 'bg-gray-800/50 border-gray-700'
           : 'bg-gray-50 border-gray-200'
-      }`}>
+        }`}>
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-16">
             <h2 className={`text-4xl font-bold mb-4 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>Three Simple Steps to Perfection</h2>
@@ -348,19 +338,17 @@ Effortless Scheduling. Powerful Results.
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {howItWorks.map((step, index) => (
-              <div key={index} className={`p-10 rounded-xl border text-center hover:shadow-xl hover:border-cyan-600 hover:shadow-cyan-500/20 transition-all transform hover:-translate-y-2 group relative glow-card ${
-                isDarkMode 
+              <div key={index} className={`p-10 rounded-xl border text-center hover:shadow-xl hover:border-cyan-600 hover:shadow-cyan-500/20 transition-all transform hover:-translate-y-2 group relative glow-card ${isDarkMode
                   ? 'bg-gray-800 border-gray-700'
                   : 'bg-white border-gray-200'
-              }`}>
+                }`}>
                 <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-cyan-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm">
                   {index + 1}
                 </div>
-                <div className={`inline-flex items-center justify-center w-20 h-20 border-2 border-cyan-600 rounded-full mb-6 group-hover:scale-110 transition-transform ${
-                  isDarkMode 
+                <div className={`inline-flex items-center justify-center w-20 h-20 border-2 border-cyan-600 rounded-full mb-6 group-hover:scale-110 transition-transform ${isDarkMode
                     ? 'bg-cyan-900/30'
                     : 'bg-gradient-to-br from-cyan-50 to-blue-50'
-                }`}>
+                  }`}>
                   {step.icon}
                 </div>
                 <h3 className={`text-2xl font-semibold mb-4 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>{step.title}</h3>
@@ -372,11 +360,10 @@ Effortless Scheduling. Powerful Results.
       </section>
 
       {/* Use Cases Section */}
-      <section id="use-cases" className={`py-20 border-t ${
-        isDarkMode 
+      <section id="use-cases" className={`py-20 border-t ${isDarkMode
           ? 'border-gray-700'
           : 'border-gray-200'
-      }`}>
+        }`}>
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-16">
             <h2 className={`text-4xl font-bold mb-4 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>Designed for Academia's Toughest Challenges</h2>
@@ -386,16 +373,14 @@ Effortless Scheduling. Powerful Results.
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {useCases.map((useCase, index) => (
-              <div key={index} className={`p-8 rounded-xl border hover:shadow-xl hover:border-cyan-600 hover:shadow-cyan-500/20 transition-all group glow-card ${
-                isDarkMode 
+              <div key={index} className={`p-8 rounded-xl border hover:shadow-xl hover:border-cyan-600 hover:shadow-cyan-500/20 transition-all group glow-card ${isDarkMode
                   ? 'bg-gray-800/50 border-gray-700'
                   : 'bg-gradient-to-br from-gray-50 to-cyan-50/50 border-gray-200'
-              }`}>
-                <div className={`inline-block p-3 rounded-lg mb-6 border group-hover:scale-110 transition-transform shadow-sm ${
-                  isDarkMode 
+                }`}>
+                <div className={`inline-block p-3 rounded-lg mb-6 border group-hover:scale-110 transition-transform shadow-sm ${isDarkMode
                     ? 'bg-gray-800 border-gray-600 text-cyan-400'
                     : 'bg-white border-gray-200 text-cyan-600'
-                }`}>
+                  }`}>
                   {useCase.icon}
                 </div>
                 <h3 className={`text-xl font-semibold mb-3 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>{useCase.title}</h3>
@@ -407,11 +392,10 @@ Effortless Scheduling. Powerful Results.
       </section>
 
       {/* Portal Section */}
-      <section id="portals" className={`py-20 border-t ${
-        isDarkMode 
+      <section id="portals" className={`py-20 border-t ${isDarkMode
           ? 'bg-gray-800/50 border-gray-700'
           : 'bg-gray-50 border-gray-200'
-      }`}>
+        }`}>
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-16">
             <h2 className={`text-4xl font-bold mb-4 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>Unified Portals for Every User</h2>
@@ -421,16 +405,14 @@ Effortless Scheduling. Powerful Results.
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {portals.map((portal, index) => (
-              <div key={index} className={`p-10 rounded-xl border text-center hover:shadow-xl hover:border-cyan-600 hover:shadow-cyan-500/20 transition-all transform hover:-translate-y-2 group glow-card ${
-                isDarkMode 
+              <div key={index} className={`p-10 rounded-xl border text-center hover:shadow-xl hover:border-cyan-600 hover:shadow-cyan-500/20 transition-all transform hover:-translate-y-2 group glow-card ${isDarkMode
                   ? 'bg-gray-800 border-gray-700'
                   : 'bg-white border-gray-200'
-              }`}>
-                <div className={`inline-flex items-center justify-center w-18 h-18 rounded-full mb-6 group-hover:scale-110 transition-transform ${
-                  isDarkMode 
+                }`}>
+                <div className={`inline-flex items-center justify-center w-18 h-18 rounded-full mb-6 group-hover:scale-110 transition-transform ${isDarkMode
                     ? 'bg-cyan-900/30'
                     : 'bg-gradient-to-br from-cyan-50 to-blue-50'
-                }`}>
+                  }`}>
                   {portal.icon}
                 </div>
                 <h3 className={`text-2xl font-semibold mb-4 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>{portal.title}</h3>
@@ -443,28 +425,26 @@ Effortless Scheduling. Powerful Results.
       </section>
 
       {/* CTA Section */}
-      <section className={`py-20 ${
-        isDarkMode 
+      <section className={`py-20 ${isDarkMode
           ? 'bg-gray-900'
           : 'bg-slate-900'
-      }`}>
+        }`}>
         <div className="max-w-4xl mx-auto px-6 text-center text-white">
           <h2 className="text-4xl font-bold mb-6">Ready to Revolutionize Your Scheduling?</h2>
           <p className="text-xl text-gray-300 mb-10 leading-relaxed">
             Join leading institutions saving time, optimizing resources, and achieving academic excellence. Start your free trial and generate your first timetable today.
           </p>
-          <a href="/login" className="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 text-white px-10 py-4 rounded-lg font-semibold text-lg inline-flex items-center gap-2 transition-all transform hover:-translate-y-1 hover:shadow-2xl hover:shadow-cyan-500/30 glow-button intense">
+          <Link to="/auth" className="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 text-white px-10 py-4 rounded-lg font-semibold text-lg inline-flex items-center gap-2 transition-all transform hover:-translate-y-1 hover:shadow-2xl hover:shadow-cyan-500/30 glow-button intense">
             Get Started Now <ArrowRight size={24} />
-          </a>
+          </Link>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className={`border-t ${
-        isDarkMode
+      <footer className={`border-t ${isDarkMode
           ? 'bg-gray-900 border-gray-800 text-gray-300'
           : 'bg-slate-900 border-slate-800 text-gray-400'
-      }`}>
+        }`}>
         <div className="max-w-6xl mx-auto px-6 py-12">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
             {/* Logo and Description */}
@@ -485,7 +465,7 @@ Effortless Scheduling. Powerful Results.
                 <li><a href="#features" className="hover:text-cyan-400 transition-colors">Features</a></li>
                 <li><a href="#how-it-works" className="hover:text-cyan-400 transition-colors">How it Works</a></li>
                 <li><a href="#portals" className="hover:text-cyan-400 transition-colors">Portals</a></li>
-                <li><a href="/login" className="hover:text-cyan-400 transition-colors">Login</a></li>
+                <li><Link to="/auth" className="hover:text-cyan-400 transition-colors">Login</Link></li>
               </ul>
             </div>
           </div>

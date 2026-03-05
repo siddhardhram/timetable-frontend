@@ -1,0 +1,16 @@
+id,name,code,credits,course_type,hours_per_week,department,semester,faculty_id,requires_lab,requires_smart_room
+B23AM3101,Deep Learning,B23AM3101,3,core,3,Artificial Intelligence and Machine Learning,5,FAC-01,FALSE,FALSE
+B23AM3102,Computer Networks,B23AM3102,3,core,3,Artificial Intelligence and Machine Learning,5,FAC-03,FALSE,FALSE
+B23AM3103,Natural Language Processing,B23AM3103,3,core,3,Artificial Intelligence and Machine Learning,5,FAC-02,FALSE,FALSE
+B23AM3110,Deep Learning Lab,B23AM3110,1,core,3,Artificial Intelligence and Machine Learning,5,FAC-01,TRUE,FALSE
+B23AM3111,Natural Language Processing Lab,B23AM3111,1,skill_enhancement,3,Artificial Intelligence and Machine Learning,5,FAC-02,TRUE,FALSE
+B23AM3112,Full Stack Development,B23AM3112,1,core,3,Artificial Intelligence and Machine Learning,5,FAC-04,TRUE,FALSE
+B23AM3113,Tinkering Lab,B23AM3113,1,skill_enhancement,3,Artificial Intelligence and Machine Learning,5,FAC-04,TRUE,FALSE
+B23AM3114,Evaluation of Community Service Internship,B23AM3114,1,project,3,General,5,FAC-08,FALSE,FALSE
+B23MC3101,Employability Skills,B23MC3101,0,multidisciplinary,3,General,5,FAC-08,FALSE,FALSE
+PE_I_A,Professional Elective I - Section A,PE_I_A,3,elective,3,General,5,FAC-05,FALSE,FALSE
+PE_I_B,Professional Elective I - Section B,PE_I_B,3,elective,3,General,5,FAC-05,FALSE,FALSE
+PE_I_C,Professional Elective I - Section C,PE_I_C,3,elective,3,General,5,FAC-05,FALSE,FALSE
+OE_I_A,Open Elective I - Section A,OE_I_A,3,elective,3,General,5,FAC-06,FALSE,FALSE
+OE_I_B,Open Elective I - Section B,OE_I_B,3,elective,3,General,5,FAC-06,FALSE,FALSE
+OE_I_C,Open Elective I - Section C,OE_I_C,3,elective,3,General,5,FAC-06,FALSE,FALSE

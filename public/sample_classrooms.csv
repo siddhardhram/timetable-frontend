@@ -1,0 +1,6 @@
+id,name,capacity,room_type,department,equipment
+CR-101,Lecture Hall 101,60,lecture,Artificial Intelligence and Machine Learning,"projector,whiteboard"
+CR-102,Lecture Hall 102,60,lecture,Artificial Intelligence and Machine Learning,"projector,whiteboard"
+LAB-201,AI Lab 1,60,computer_lab,Artificial Intelligence and Machine Learning,"computers,projector,whiteboard"
+LAB-202,AI Lab 2,60,computer_lab,Artificial Intelligence and Machine Learning,"computers,projector,whiteboard"
+CR-301,Smart Room 301,60,smart_classroom,General,"smartboard,projector,audio_system"

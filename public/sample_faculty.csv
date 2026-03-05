@@ -1,0 +1,8 @@
+id,name,department,designation,specializations,courses_can_teach,max_hours_per_day
+FAC-01,Dr. Alan Turing,Artificial Intelligence and Machine Learning,Professor,Deep Learning|Machine Learning,B23AM3101|B23AM3110,6
+FAC-02,Dr. Grace Hopper,Artificial Intelligence and Machine Learning,Associate Professor,NLP|Compilers,B23AM3103|B23AM3111,6
+FAC-03,Dr. Vint Cerf,Artificial Intelligence and Machine Learning,Professor,Networking|Distributed Systems,B23AM3102,6
+FAC-04,Prof. Tim Berners-Lee,Artificial Intelligence and Machine Learning,Assistant Professor,Web Development|UI/UX,B23AM3112|B23AM3113,6
+FAC-05,Dr. John von Neumann,General,Professor,Mathematics|Operations,PE_I_A|PE_I_B|PE_I_C,6
+FAC-06,Dr. Claude Shannon,General,Professor,Information Theory,OE_I_A|OE_I_B|OE_I_C,6
+FAC-08,Prof. Ada Lovelace,General,Assistant Professor,Software Engineering|Ethics,B23AM3114|B23MC3101,6

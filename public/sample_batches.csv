@@ -1,0 +1,4 @@
+id,name,department,semester,student_count,core_courses,elective_courses,skill_courses,multidisciplinary_courses
+AIML_S5_A,AI & ML Semester 5 - Section A,Artificial Intelligence and Machine Learning,5,60,B23AM3101|B23AM3102|B23AM3103|B23AM3110|B23AM3112,PE_I_A|OE_I_A,B23AM3111|B23AM3113,B23AM3114|B23MC3101
+AIML_S5_B,AI & ML Semester 5 - Section B,Artificial Intelligence and Machine Learning,5,60,B23AM3101|B23AM3102|B23AM3103|B23AM3110|B23AM3112,PE_I_B|OE_I_B,B23AM3111|B23AM3113,B23AM3114|B23MC3101
+AIML_S5_C,AI & ML Semester 5 - Section C,Artificial Intelligence and Machine Learning,5,60,B23AM3101|B23AM3102|B23AM3103|B23AM3110|B23AM3112,PE_I_C|OE_I_C,B23AM3111|B23AM3113,B23AM3114|B23MC3101
